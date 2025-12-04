@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  # เปลี่ยนชื่อ Service จาก honor-bot เป็น fanclub
+  fanclub:
+    # ✅ ชี้ไปที่โฟลเดอร์ใหม่
+    build: ./fanclub-service
+    # ✅ เปลี่ยนชื่อ Container ให้รู้ว่าเป็นของน้องเงินทอง
+    container_name: ngerntong-fanclub-prod
+    restart: always
+    ports:
+      # ✅ ใช้ Port 3001 (เพื่อไม่ให้ชนกับ PBZ ที่ใช้ 3000)
+      - "3001:3000"
+    volumes:
+      # ✅ เปลี่ยนชื่อโฟลเดอร์เก็บข้อมูล แยก Database ออกจาก PBZ โดยสิ้นเชิง
+      - ./ngerntong-db-data:/app/data
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=file:/app/data/dev.db
